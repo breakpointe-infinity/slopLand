@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>goonPay • future of finance™</title>
+  <!-- Font Awesome for icons (makes it look legit) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Inter — because every SaaS uses it -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fbfdff;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    /* very professional gradient & shadow — chef's kiss */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* header — clean, confident */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0f2b5e 0%, #1e4a8b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      font-weight: 500;
+      color: #334155;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+
+    .btn-outline {
+      border: 1.5px solid #e2e8f0;
+      background: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #1e293b;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    /* buttons — primary CTA */
+    .btn-primary {
+      background: #0f2b5e;
+      color: white;
+      font-weight: 600;
+      padding: 0.85rem 2.2rem;
+      border-radius: 60px;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(15,43,94,0.15);
+      transition: transform 0.15s, box-shadow 0.2s;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(15,43,94,0.2);
+      background: #1e3a6f;
+    }
+
+    .btn-primary i {
+      margin-left: 8px;
+    }
+
+    /* hero */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      padding: 4rem 0 5rem;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-badge {
+      background: #e9f0ff;
+      color: #1e4a8b;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.3px;
+    }
+
+    h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: #0b1e33;
+      margin-bottom: 1.5rem;
+    }
+
+    .gradient-highlight {
+      background: linear-gradient(145deg, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      font-size: 1.2rem;
+      color: #475569;
+      max-width: 540px;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-visual {
+      flex: 1;
+      background: #eef2ff;
+      border-radius: 32px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    .mockup-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.8rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      border: 1px solid #f1f5f9;
+    }
+
+    .mockup-card i {
+      font-size: 2.5rem;
+      color: #2563eb;
+      margin-bottom: 0.5rem;
+    }
+
+    .mockup-card h3 {
+      font-weight: 600;
+    }
+
+    /* trust bar — looks pro */
+    .trust-section {
+      padding: 1.5rem 0 3rem;
+      border-top: 1px solid #eef2f6;
+      border-bottom: 1px solid #eef2f6;
+      margin: 2rem 0;
+    }
+
+    .trust-logos {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      opacity: 0.8;
+    }
+
+    .trust-logos span {
+      font-weight: 600;
+      color: #64748b;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+
+    /* features grid */
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: #64748b;
+      font-size: 1.2rem;
+      margin-bottom: 3rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 3rem 0 4rem;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 2rem 1.5rem;
+      border-radius: 24px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.03), 0 2px 8px rgba(0,0,0,0.03);
+      border: 1px solid #f0f4fe;
+      transition: all 0.2s;
+    }
+
+    .feature-card:hover {
+      box-shadow: 0 25px 35px -8px rgba(0,35,90,0.08);
+    }
+
+    .feature-icon {
+      background: #e6edfc;
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      color: #1e4a8b;
+      font-size: 1.5rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* contact form — "beautiful" */
+    .contact-wrapper {
+      display: flex;
+      gap: 3rem;
+      background: #ffffff;
+      border-radius: 40px;
+      padding: 3rem;
+      box-shadow: 0 30px 50px -20px rgba(0,20,60,0.15);
+      margin: 4rem 0 5rem;
+      border: 1px solid #eef2ff;
+    }
+
+    .contact-info {
+      flex: 1;
+    }
+
+    .contact-info h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .contact-form {
+      flex: 1.2;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #0b1e33;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      transition: border 0.15s;
+      background: #fafcff;
+    }
+
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: #2563eb;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.1);
+    }
+
+    .btn-submit {
+      background: #0f2b5e;
+      color: white;
+      font-weight: 600;
+      padding: 1rem 2.2rem;
+      border-radius: 60px;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 8px 18px rgba(15,43,94,0.1);
+    }
+
+    /* Footer */
+    footer {
+      padding: 2.5rem 0;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      color: #64748b;
+    }
+
+    .social i {
+      margin-left: 1.5rem;
+      font-size: 1.3rem;
+      color: #64748b;
+      transition: color 0.1s;
+    }
+
+    /* —————— SUBTLE FLAWS —————— */
+    /* these are the "further investigation" reveals */
+    .trust-logos span i {
+      margin-right: 6px;
+      opacity: 0.5;
+    }
+    .disclaimer-star {
+      font-size: 0.7rem;
+      vertical-align: super;
+      color: #94a3b8;
+    }
+    .feature-card p i {
+      font-style: italic;
+      opacity: 0.7;
+    }
+    /* fake testimonial */
+    .testimonial-sneak {
+      margin-top: 2.5rem;
+      font-size: 0.95rem;
+      border-left: 3px solid #cbd5e1;
+      padding-left: 1.5rem;
+      color: #475569;
+    }
+    .stock-photo-note {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      text-align: right;
+      margin-top: 0.5rem;
+    }
+    .goon-subtle {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- NAVBAR — clean & professional -->
+  <nav class="navbar">
+    <div class="logo">goonPay <span style="font-size: 0.9rem; font-weight: 400; color: #62748c;">™</span></div>
+    <div class="nav-links">
+      <a href="#">Product</a>
+      <a href="#">Solutions</a>
+      <a href="#">Pricing</a>
+      <a href="#">GoonLab</a>
+    </div>
+    <div>
+      <a href="#" class="btn-outline"><i class="far fa-user-circle"></i> Sign In</a>
+    </div>
+  </nav>
+
+  <!-- HERO — strong value prop, hierarchy on point -->
+  <div class="hero">
+    <div class="hero-content">
+      <span class="hero-badge"><i class="fas fa-bolt"></i> #1 in goon-finance • 2026</span>
+      <h1>
+        Pay like a <span class="gradient-highlight">goon</span>.<br>
+        Move money <i>without</i> moving.
+      </h1>
+      <p class="hero-description">
+        goonPay leverages quantum‑adjacent liquidity rails to deliver frictionless, AI‑infused transactions for the modern decentralized individual.
+        <span class="disclaimer-star">*</span>
+      </p>
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <a href="#" class="btn-primary" id="mainCta">Start gooning <i class="fas fa-arrow-right"></i></a>
+        <span style="color: #64748b; font-size: 0.9rem;"><i class="far fa-clock"></i> 3 sec onboarding</span>
+      </div>
+      <div class="testimonial-sneak">
+        <i class="fas fa-quote-left" style="margin-right: 6px; opacity: 0.5;"></i> 
+        “I’ve been using goonPay for 12 minutes and I’ve already achieved financial nirvana.” — <strong>Blake R., CFO of VaporSoft</strong> 
+        <span style="font-size:0.8rem; display: block; margin-top: 0.3rem;"><i class="far fa-check-circle" style="color:#22c55e;"></i> Verified gooner</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="mockup-card">
+        <i class="fas fa-credit-card-front"></i>
+        <h3>goonBalance™</h3>
+        <div style="font-size: 2.5rem; font-weight: 700; margin: 0.8rem 0;">$84,291.42</div>
+        <div style="display: flex; justify-content: space-between; color: #22c55e; font-weight: 500;">
+          <span><i class="fas fa-arrow-up"></i> +14.2%</span>
+          <span><i class="far fa-clock"></i> live</span>
+        </div>
+        <div class="stock-photo-note">
+          <i class="far fa-image"></i> representation only · actual funds may vary
+        </div>
+      </div>
+      <!-- subtle humor: watermarked "premium" icon -->
+      <div style="margin-top: 1rem; opacity: 0.3; font-size: 0.7rem; text-align: right;">
+        shutterstock_987654321
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST BAR — looks legit -->
+  <div class="trust-section">
+    <div class="trust-logos">
+      <span><i class="fas fa-shield-alt"></i> GoonShield Certified</span>
+      <span><i class="fas fa-building-columns"></i> TotallyRealBank</span>
+      <span><i class="fas fa-chart-line"></i> Fincorp AI</span>
+      <span><i class="fas fa-lock"></i> 256‑bit (probably)</span>
+      <span><i class="fas fa-trophy"></i> Best Fintech 2026*</span>
+    </div>
+  </div>
+
+  <!-- VALUE PROPOSITION / FEATURES — perfect hierarchy -->
+  <div style="text-align: center;">
+    <h2 class="section-title">Why serious goons choose goonPay</h2>
+    <p class="section-sub">Disruptive. Synergistic. Buzzword compliant.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-brain"></i></div>
+      <h3>Neural Liquidity™</h3>
+      <p>Our proprietary AI anticipates your spending before you even think about it. <i>(accuracy: 43% and climbing)</i></p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+      <h3>Instant GoonTransfers</h3>
+      <p>Send value at the speed of light. Settlement in 3-5 business days, but the <i>feeling</i> is instant.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-fingerprint"></i></div>
+      <h3>Bio‑Goon ID</h3>
+      <p>Authenticate with your unique aura. <span style="color:#64748b;">(requires compatible aura scanner)</span></p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-coins"></i></div>
+      <h3>goonYield 2.0</h3>
+      <p>Earn up to <strong>0.02% APY</strong>* — almost as much as a savings account from 1982.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-globe"></i></div>
+      <h3>Global Goon Network</h3>
+      <p>Accepted at over 14 locations worldwide. And growing! (maybe).</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-headset"></i></div>
+      <h3>24/7 Concierge</h3>
+      <p>Our AI chatbot, GoonBot, will reply with “I’m sorry, I didn’t understand” in under 2 seconds.</p>
+    </div>
+  </div>
+
+  <!-- BEAUTIFUL CONTACT FORM + extra details -->
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <h2>Let’s get <span style="background: linear-gradient(145deg,#1e4a8b,#7c3aed); -webkit-background-clip:text; background-clip:text; color:transparent;">gooning</span></h2>
+      <p style="font-size: 1.1rem; color: #334155; margin-bottom: 2rem;">Our gooncierge team will reach out within 2-4 business decades.</p>
+      
+      <div style="background: #f8fafc; padding: 1.8rem; border-radius: 28px;">
+        <p style="font-weight: 600; margin-bottom: 1rem;"><i class="fas fa-map-pin" style="margin-right: 8px;"></i> Global HQ</p>
+        <p>123 Blockchain Boulevard<br>Suite 404 · San Francisco, CA<br><span style="opacity: 0.6;">(virtual office, mail only)</span></p>
+        <p style="margin-top: 1.2rem;"><i class="fas fa-envelope"></i> hello@goonpay.finance</p>
+        <p><i class="fas fa-phone"></i> +1 (800) 555-0199 <span style="font-size:0.8rem;">(voicemail only)</span></p>
+      </div>
+      <!-- hidden easter egg: fine print that reveals the joke -->
+      <p style="margin-top: 1.8rem; font-size: 0.8rem; color: #94a3b8;">
+        *goonPay is a conceptual art project disguised as a fintech app. Any resemblance to real financial services is accidental and frankly hilarious.
+      </p>
+    </div>
+
+    <div class="contact-form">
+      <form id="contactForm">
+        <div class="form-group">
+          <label>Full name</label>
+          <input type="text" placeholder="e.g., Vincent Goonman" value="">
+        </div>
+        <div class="form-group">
+          <label>Work email</label>
+          <input type="email" placeholder="vincent@gooncorp.io">
+        </div>
+        <div class="form-group">
+          <label>Preferred gooning method</label>
+          <select>
+            <option>Email (recommended)</option>
+            <option>Carrier pigeon</option>
+            <option>Telepathy</option>
+            <option>Smoke signal</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>How did you hear about us?</label>
+          <input type="text" placeholder="Reddit probably">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="3" placeholder="Tell us about your goon aspirations..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit" id="submitBtn"><i class="fas fa-paper-plane"></i> Send message (we'll pretend we read it)</button>
+        <p style="font-size:0.8rem; text-align:center; margin-top:1rem; color:#64748b;"><i class="far fa-clock"></i> average response: ♾️</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER — typical SaaS footer -->
+  <footer>
+    <div>© 2026 goonPay Holdings (Cayman) Ltd. · <a href="#" style="color: #64748b;">Privacy</a> · <a href="#" style="color: #64748b;">Terms</a> · <a href="#" style="color: #64748b;">Goonifesto</a></div>
+    <div class="social">
+      <i class="fab fa-twitter"></i>
+      <i class="fab fa-linkedin"></i>
+      <i class="fab fa-reddit-alien"></i>
+      <i class="fab fa-discord"></i>
+    </div>
+  </footer>
+  <div style="text-align: right; padding-bottom: 1.5rem; font-size:0.7rem; color:#94a3b8;">
+    *Past performance does not guarantee future goonery. Assets may lose value or become sentient.
+  </div>
+</div>
+
+<!-- tiny script to make the contact form "beautifully" useless (reveal the joke) -->
+<script>
+  (function(){
+    const form = document.getElementById('contactForm');
+    const btn = document.getElementById('submitBtn');
+    if(form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        // this is the "further investigation" payoff: it looks like it's submitting, but it's just a joke.
+        btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Sending to the void...';
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fas fa-check-circle"></i> Message lost in cyberspace (as intended)';
+          btn.style.background = '#475569';
+        }, 1400);
+        // but we keep it subtle.
+      });
+    }
+
+    // main CTA also has no real link, but gives a fun alert.
+    const mainCta = document.getElementById('mainCta');
+    if(mainCta) {
+      mainCta.addEventListener('click', function(e) {
+        e.preventDefault();
+        alert('🚀 You’ve taken the first step toward goonlightenment. (This is a parody landing page — welcome to the club.)');
+      });
+    }
+    // Nav links also just stay put
+    const allNavLinks = document.querySelectorAll('.nav-links a, .btn-outline');
+    allNavLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        if(link.getAttribute('href') === '#') e.preventDefault();
+        // no harm
+      });
+    });
+  })();
+</script>
+<!-- subtle watermark style flaw: sometimes the image note, plus the trust bar logos are obviously fake if you look closely. -->
+<!-- That's the point. It's a beautiful disaster. -->
+</body>
+</html>
